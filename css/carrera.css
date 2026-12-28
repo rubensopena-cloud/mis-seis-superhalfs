@@ -116,3 +116,12 @@
   .mandos{flex-wrap:nowrap;padding:10px 12px 4px;gap:8px}.mandos .pild{min-width:130px;flex:none}.inter{flex:none;padding:0 13px;font-size:14.5px}.mandos .hueco{display:block}
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.llegada{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* La tarjeta de meta, a un lado para no tapar el recorrido, y por encima de los créditos del mapa */
+.llegada{bottom:38px}
+@media (min-width:761px){.llegada{left:14px;transform:translate(0,calc(100% + 54px))}.llegada.ver{transform:none}}
+/* Portátiles: mapa, mandos y gráfica completos sin bajar */
+@media (max-height:820px) and (min-width:761px){
+  .tit{padding-top:14px;padding-bottom:12px}.tit h1{font-size:clamp(32px,3.4vw,44px)}.tit .cu{margin-top:5px;font-size:16.5px}.tit dd{font-size:28px}.tit dt{font-size:13.5px}
+  .vista{height:clamp(220px,calc(100svh - var(--cab) - 354px),640px)}
+  .mandos{padding-top:10px}.linea{padding-bottom:8px}
+}

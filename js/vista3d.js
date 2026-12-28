@@ -90,9 +90,13 @@ window.VISTA3D = (() => {
     const quieta = Math.abs(cam.d - cam.dO) < .5 && Math.abs(cam.giro - cam.giroO) < .002 && Math.abs(cam.pit - cam.pitO) < .05;
     if (andando || !quieta || now < vivo) requestAnimationFrame(() => dentro && sc.requestRender());
   }
-  // Si el equipo va justo, baja la resolución poco a poco en vez de dar tirones
-  let suma = 0, n = 0;
-  function vigila(ms) { if (ms > 250) return; suma += ms; if (++n < 90) return; const m = suma / n; suma = n = 0; if (m > 21 && v.resolutionScale > .55) v.resolutionScale = Math.max(.55, v.resolutionScale * .85); }
+  // Si el equipo va justo, baja la resolución poco a poco. Si bajarla no lo hace ir mejor, el freno es otro: recupera la nitidez y no insiste
+  let suma = 0, n = 0, prueba = null, fijo = false;
+  function vigila(ms) {
+    if (fijo || ms > 250) return; suma += ms; if (++n < 90) return; const m = suma / n; suma = n = 0;
+    if (prueba && m > prueba.m * .9) { v.resolutionScale = prueba.r; fijo = true; return; }
+    prueba = null; if (m > 21 && v.resolutionScale > .55) { prueba = { m, r: v.resolutionScale }; v.resolutionScale = Math.max(.55, v.resolutionScale * .8); }
+  }
   const pide = ms => { vivo = Math.max(vivo, performance.now() + ms); if (dentro) sc.requestRender(); };
   function gestos() {
     const zoom = f => { cam.dO = Math.min(LIM[1], Math.max(LIM[0], cam.dO * f)); pide(600); };
@@ -132,6 +136,6 @@ window.VISTA3D = (() => {
     sal() { dentro = false; if (v) v.useDefaultRenderLoop = false; },
     pon(p) { q = p; if (dentro) sc.requestRender(); },
     anda(a) { andando = a; pide(1500); },
-    get estado() { return { modo, sinEdificios, dentro, dist: cam.d, res: v && v.resolutionScale, alto, calibrada }; }, get visor() { return v; }
+    get estado() { return { fijo, modo, sinEdificios, dentro, dist: cam.d, res: v && v.resolutionScale, alto, calibrada }; }, get visor() { return v; }
   };
 })();

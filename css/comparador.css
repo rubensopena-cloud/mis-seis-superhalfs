@@ -57,3 +57,5 @@
   .adel li{font-size:16.5px;gap:14px}.adel li b{min-width:66px}
 }
 @media (max-width:374px){.quien small{display:none}.quien svg{width:38px}}
+@media (max-height:820px) and (min-width:761px){.calle{height:clamp(46px,calc((100svh - 342px)/6),66px)}.narra{padding-top:12px;min-height:2.1em}.quien svg{width:58px}.pre{width:40px;height:44px;margin-top:-22px}.cmp .mandos{padding:10px 24px 8px}}
+@media (min-width:1900px) and (min-height:900px){.calle{height:74px}}
