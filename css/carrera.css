@@ -79,11 +79,11 @@
 .otras{margin-top:clamp(64px,8vw,110px)}
 .otras ul{margin-top:24px;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,2vw,30px)}
 .otras li{text-align:center}
-.otras a,.otras span.of{display:block;text-decoration:none;border-radius:8px}
-.otras svg{width:100%;height:auto;fill:currentColor;color:var(--gris-2)}
-.otras .aqui svg,.otras a:hover svg{color:var(--oro)}
-.otras b{display:block;margin-top:8px;font-size:16px;line-height:1.2}
-.otras small{font-size:14.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.otras li a{display:block;text-decoration:none;border-radius:8px}
+.otras li svg{width:100%;height:auto;fill:currentColor;color:var(--gris-2)}
+.otras .aqui svg,.otras li a:hover svg{color:var(--oro)}
+.otras li b{display:block;margin-top:8px;font-size:16px;line-height:1.2}
+.otras li small{font-size:14.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 
 /* CesiumJS: solo los créditos obligatorios, discretos */
 #tresd .cesium-viewer,#tresd .cesium-widget,#tresd canvas{width:100%;height:100%;display:block}

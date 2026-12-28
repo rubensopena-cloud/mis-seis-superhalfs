@@ -1,5 +1,5 @@
 /* Guarda lo ya visitado para poder abrirlo sin cobertura. La página se pide siempre primero a la red. */
-const VER = '3d5a1a174c', BASE = 'sh-base-' + VER, VISTO = 'sh-visto-1', MAPA = 'sh-mapa-1', PRE = ["./", "index.html", "css/web.css", "css/carrera.css", "js/comun.js", "js/portada.js", "js/carrera.js", "js/config.js", "tipos/archivo.woff2", "img/icono.svg", "manifest.webmanifest"];
+const VER = '02f0d0808f', BASE = 'sh-base-' + VER, VISTO = 'sh-visto-1', MAPA = 'sh-mapa-1', PRE = ["./", "index.html", "css/web.css", "css/carrera.css", "js/comun.js", "js/portada.js", "js/carrera.js", "js/config.js", "tipos/archivo.woff2", "img/icono.svg", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(BASE).then(c => c.addAll(PRE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('sh-base-') && n !== BASE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 const guarda = async (n, r, s) => { if (s && s.status === 200 && s.type !== 'opaque') (await caches.open(n)).put(r, s.clone()).catch(() => {}); return s; };

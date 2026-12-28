@@ -1,6 +1,7 @@
 /* Página de una carrera: mapa, reproducción, ritmo por kilómetro y altitud, todo movido por el mismo reloj */
 (() => {
   'use strict';
+  const VER = (document.currentScript.src.match(/\?v=\w+/) || [''])[0];
   const { $, aviso, globo, hms, ms, num, calma } = window.SH, C = window.CARRERA, P = C.puntos, N = P.length;
   const T = P[N - 1][2], D = P[N - 1][4], DUR = 60, DUR3 = 150;   // a 1× la carrera entera dura un minuto en el mapa; en 3D, dos y medio, para poder mirar
   const S = { t: 0, anda: false, vel: 1, sigue: false, tresd: false, tocado: false };
@@ -17,7 +18,8 @@
   /* ---------- Mapa ---------- */
   const lnglat = P.map(p => [p[1], p[0]]), box = lnglat.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [180, 90, -180, -90]);
   let mapa = null, corredor = null, listo = false;
-  const margen = () => innerWidth < 760 ? { top: 74, bottom: 26, left: 24, right: 24 } : { top: 82, bottom: 40, left: 60, right: 60 };
+  // en mapas bajos y anchos el recorrido no llega a la tarjeta de datos: se le deja casi todo el alto
+  const margen = () => innerWidth < 760 ? { top: 74, bottom: 26, left: 24, right: 24 } : $('.vista').clientHeight < 380 ? { top: 34, bottom: 30, left: 290, right: 70 } : { top: 82, bottom: 40, left: 60, right: 60 };
   const linea = c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } });
   function creaMapa() {
     const L = window.maplibregl; if (!L) { sinMapa(); return; }
@@ -133,7 +135,7 @@
     if (S.tresd) { S.tresd = false; d3.hidden = true; b3.querySelector('span').textContent = 'Ver en 3D'; $('#sigue').disabled = false; window.VISTA3D.sal(); mapa?.resize(); pinta(true); return; }
     b3.setAttribute('aria-busy', 'true'); d3.hidden = false; const c = document.createElement('div'); c.className = 'carga'; c.textContent = 'Cargando la vista 3D…'; d3.appendChild(c);
     try {
-      if (!window.VISTA3D) await guion('js/vista3d.js');
+      if (!window.VISTA3D) await guion('js/vista3d.js' + VER);
       await window.VISTA3D.entra(d3, C, { q: en(S.t) });
       S.tresd = true; b3.querySelector('span').textContent = 'Ver el mapa'; $('#sigue').disabled = true; window.VISTA3D.anda(S.anda); pinta(true);
       aviso(window.VISTA3D.estado.sinEdificios ? 'Los edificios en 3D no están disponibles ahora; se muestra la foto de satélite' : matchMedia('(pointer:coarse)').matches ? 'Pellizca para acercar o alejar la cámara' : 'Gira la rueda para acercar o alejar la cámara', 3400);

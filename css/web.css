@@ -67,14 +67,14 @@ img,svg{display:block}
 .intro h1{font-weight:750;font-size:clamp(38px,5.6vw,68px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .intro p{margin-top:18px;font-size:clamp(18px,1.9vw,23px);line-height:1.42;color:var(--tinta-2);text-wrap:pretty}
 
-/* Tarjetas */
-.rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,2vw,30px)}
+/* Tarjetas: compactas, para ver las seis de un vistazo. Sus medidas dependen del ancho de la propia tarjeta */
+.rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 @media (min-width:1100px){.rejilla{grid-template-columns:repeat(3,1fr)}}
-.tarj{container-type:inline-size;display:flex;flex-direction:column;border-radius:var(--radio);background:#fff;box-shadow:var(--sombra);overflow:hidden}
-.tarj .img{position:relative;display:block;aspect-ratio:3/2;background:var(--tinta);overflow:hidden}
+.tarj{container-type:inline-size;display:flex;flex-direction:column;border-radius:var(--radio);background:#fff;box-shadow:var(--sombra);overflow:hidden;scroll-margin-top:calc(var(--cab) + 20px)}
+.tarj .img{position:relative;display:block;aspect-ratio:2/1;background:var(--tinta);overflow:hidden}
 .tarj .img img{width:100%;height:100%;object-fit:cover}
 .lamina{position:absolute;inset:0;width:100%;height:100%}
-.lamina .cam{fill:none;stroke:var(--oro);stroke-width:4.4;stroke-linejoin:round;stroke-linecap:round}
+.lamina .cam{fill:none;stroke:var(--oro);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 .lamina .sil-f{color:#1E2C34;--k:var(--tinta);fill:currentColor}
 .lamina .sale{fill:#fff}.lamina .mete{fill:var(--tinta);stroke:#fff;stroke-width:3.4}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
@@ -82,20 +82,21 @@ img,svg{display:block}
   .tarj a.img:hover .cam,.tarj:has(.pild:hover) .cam{animation:traza 1.8s cubic-bezier(.4,0,.2,1)}
 }
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.tarj .txt{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
-/* La medalla de cada carrera, junto al título */
-.tarj .cb{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
-.md{width:92px;height:104px;object-fit:contain;object-position:100% 0;flex:none;filter:drop-shadow(0 5px 7px rgba(17,28,34,.18))}
-.tarj h2{font-weight:750;font-size:25px;line-height:1.12;letter-spacing:-.01em;text-transform:uppercase}
-.tarj .fch{display:flex;align-items:center;gap:9px;margin-top:10px;color:var(--tinta-2);font-size:16px}
-.tarj .fch svg{width:16px;height:16px}
-.tarj .dat{display:flex;gap:clamp(18px,2.6vw,34px);margin-top:20px;padding-top:20px;border-top:1px solid var(--gris)}
-.tarj .dat dt{white-space:nowrap;font-size:14.5px;color:var(--tinta-2)}
-.tarj .dat dd{font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.02em}
-.tarj .dat dd small{font-size:16px;font-weight:600;letter-spacing:0;color:var(--tinta-2)}
-.tarj .pie{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.tarj .marca-p{font-weight:600;font-size:15px}
-.tarj .prep{min-height:44px;display:flex;align-items:center;color:var(--tinta-2);font-size:15.5px}
+.tarj .marca-p{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:99px;background:var(--oro);color:var(--tinta);font-weight:650;font-size:13.5px}
+.tarj .txt{padding:18px 22px 20px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px;flex:1}
+.tarj .cb{grid-column:1/3;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.md{width:62px;height:70px;object-fit:contain;object-position:100% 0;flex:none;filter:drop-shadow(0 4px 6px rgba(17,28,34,.18))}
+.tarj h2{font-weight:750;font-size:19px;line-height:1.14;letter-spacing:-.005em;text-transform:uppercase}
+.tarj .fch{display:flex;align-items:center;gap:7px;margin-top:6px;color:var(--tinta-2);font-size:15px}
+.tarj .fch svg{width:14px;height:14px}
+.tarj .dat{display:flex;gap:20px;margin-top:14px;padding-top:13px;border-top:1px solid var(--gris);grid-column:1/3;grid-row:2;padding-right:92px}
+.tarj .pild{grid-column:2;grid-row:2;min-height:44px;padding:0 17px;font-size:15.5px;gap:7px}
+.tarj .pild svg{width:15px;height:15px}
+.tarj .dat dt{white-space:nowrap;font-size:13.5px;color:var(--tinta-2)}
+.tarj .dat dd{font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.tarj .dat dd small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--tinta-2)}
+@container (max-width:385px){.tarj .txt{padding:16px 18px 18px}.tarj .dat{gap:14px;padding-right:84px}.tarj .dat dd{font-size:19px}.tarj .pild{padding:0 14px}}
+@container (max-width:310px){.tarj .dat{padding-right:0;gap:16px}.tarj .pild{grid-row:3;grid-column:1/3;margin-top:14px;justify-self:start}}
 
 /* Resumen */
 .resumen{margin-top:clamp(64px,9vw,120px);display:flex;gap:clamp(20px,3vw,36px);align-items:center;max-width:860px}
@@ -124,7 +125,8 @@ details.tabla[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)
 .tabla table{border-collapse:collapse;width:100%;max-width:760px;margin-top:8px;font-variant-numeric:tabular-nums;font-size:16px}
 .tabla th,.tabla td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--gris);white-space:nowrap}
 .tabla thead th{font-weight:600;color:var(--tinta-2);font-size:14.5px}
-.tabla tbody th{font-weight:600}
+.tabla tbody th{font-weight:600;position:sticky;left:0;background:#fff}
+.pild span{white-space:nowrap}
 
 /* Pie */
 .pie-w{margin-top:clamp(72px,10vw,140px);background:var(--tinta);color:#fff;text-align:center;padding:72px 24px calc(64px + env(safe-area-inset-bottom,0px));--k:var(--tinta)}
@@ -152,18 +154,14 @@ details.tabla[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)
   .paso{font-size:16.5px;bottom:13px}.colg{bottom:44px}
   .ciudades{grid-template-columns:repeat(3,1fr);gap:16px 18px;margin-top:18px}
   .ciudades b{font-size:15.5px;margin-top:6px}.ciudades small{font-size:13.5px}
-  .rejilla{grid-template-columns:1fr;gap:22px}
+  .rejilla{grid-template-columns:1fr;gap:18px}
+  .tabla table{font-size:14.5px}.tabla th,.tabla td{padding-right:11px}.tabla thead th{font-size:13px}
   .resumen{align-items:flex-start;flex-direction:column}.logo{width:84px;height:84px;border-radius:19px}
   .graf text{font-size:12.5px}.graf text.v{font-size:14.5px}.graf text.n{font-size:12.5px}
 }
-/* Medidas según el ancho de cada tarjeta, no de la pantalla */
-@container (max-width:450px){
-  .tarj .txt{padding:22px 24px 24px}.tarj h2{font-size:21px}.tarj .fch{font-size:15.5px;margin-top:8px}.md{width:74px;height:84px}
-  .tarj .dat{gap:20px;margin-top:16px;padding-top:16px}.tarj .dat dt{font-size:13.5px}.tarj .dat dd{font-size:23px}.tarj .dat dd small{font-size:14px}.tarj .pie{margin-top:18px}
-}
 /* Pantallas grandes: el contenido crece con ellas */
 @media (min-width:1500px){:root{--ancho:1320px}}
-@media (min-width:1900px){:root{--ancho:1560px}}
+@media (min-width:1900px){:root{--ancho:1400px}}
 /* Portátiles: pantallas anchas pero bajas */
 @media (max-height:820px) and (min-width:761px){
   :root{--cab:62px}
