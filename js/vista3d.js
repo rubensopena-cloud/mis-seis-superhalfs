@@ -41,8 +41,9 @@ window.VISTA3D = (() => {
     }
     if (modo !== 'edificios') await ponRelieve();
     // Recorrido pegado al suelo: dorado lo corrido, blanco lo que falta
+    // Junto a una fachada la línea teñiría la pared entera: se descarta lo que sale mucho más ancho que la propia línea
     mat = new C.Material({ translucent: true, fabric: { uniforms: { oro: C.Color.fromCssColorString('#E79B27'), borde: C.Color.fromCssColorString('#111C22'), falta: new C.Color(1, 1, 1, .8), hecho: 0 },
-      source: 'uniform vec4 oro;uniform vec4 borde;uniform vec4 falta;uniform float hecho;czm_material czm_getMaterial(czm_materialInput m){czm_material r=czm_getDefaultMaterial(m);float e=abs(m.st.t-.5)*2.;if(m.st.s<=hecho){vec4 c=e>.62?borde:oro;r.diffuse=c.rgb;r.alpha=c.a;}else{if(e>.4)discard;r.diffuse=falta.rgb;r.alpha=falta.a;}return r;}' } });
+      source: 'uniform vec4 oro;uniform vec4 borde;uniform vec4 falta;uniform float hecho;czm_material czm_getMaterial(czm_materialInput m){czm_material r=czm_getDefaultMaterial(m);if(length(vec2(dFdx(m.st.t),dFdy(m.st.t)))<.06/czm_pixelRatio)discard;float e=abs(m.st.t-.5)*2.;if(m.st.s<=hecho){vec4 c=e>.62?borde:oro;r.diffuse=c.rgb;r.alpha=c.a;}else{if(e>.4)discard;r.diffuse=falta.rgb;r.alpha=falta.a;}return r;}' } });
     sc.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: new C.GeometryInstance({ geometry: new C.GroundPolylineGeometry({ positions: C.Cartesian3.fromDegreesArray(K.puntos.flatMap(p => [p[1], p[0]])), width: 10 }) }), appearance: new C.PolylineMaterialAppearance({ material: mat, translucent: true }) }));
     acum = [0]; for (let i = 1; i < K.puntos.length; i++) acum.push(acum[i - 1] + metros(K.puntos[i - 1], K.puntos[i]));
     const bb = sc.primitives.add(new C.BillboardCollection({ scene: sc })); pos = new C.Cartesian3();
