@@ -1,0 +1,1 @@
+{"name": "Mis seis SuperHalfs", "short_name": "SuperHalfs", "lang": "es", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "img/icono-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icono-512.png", "sizes": "512x512", "type": "image/png"}]}
